@@ -9,6 +9,10 @@ async function lerArquivo(arquivo) {
 
     return responseText
 
+
+
+
+
 }
 
 async function incluiRecursos() {
@@ -213,7 +217,7 @@ async function incluiRecursos() {
         buscaPendencias()
     })
 
-
+    
     //CONTROLE FORMULÁRIO
 
     formRequest.addEventListener('submit', (event) => {

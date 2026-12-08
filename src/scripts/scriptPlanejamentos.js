@@ -50,6 +50,42 @@ async function incluiRecursos() {
 
     botaoEncerraPlanejamento.addEventListener("click", () => { encerraObserver() })
 
+    let btnDescer = document.querySelector("#btnDescer")
+    btnDescer.addEventListener("click", () => {
+
+        let nomesFalta = document.querySelector("#nomesFalta")
+
+        let nomesFaltaArray = nomesFalta.value.split("\n")
+
+        nomesFaltaArray.forEach(nome => {
+
+            let tdsNomes = document.querySelectorAll("tbody td")
+
+            tdsNomes.forEach(tdNome => {
+
+                if (tdNome.outerText == nome && tdNome.outerText != "") {
+
+                    console.log(tdNome.parentElement)
+
+                    let checks = tdNome.parentElement.querySelectorAll(".campoFrequenciaDisciplinaFNJ")
+
+                    checks.forEach(checkClick => checkClick.checked = "true")
+
+                }
+
+
+            })
+
+            console.log(nome)
+        })
+
+
+
+
+        window.scrollTo(0, document.documentElement.scrollHeight);
+
+    })
+
 
     function iniciarObserverPlanejamento() {
 
